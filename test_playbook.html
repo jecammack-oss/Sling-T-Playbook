@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLING-T OFFENSIVE SYSTEM</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Oswald:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #1a1a1a;
+            --accent: #c9a227;
+            --field-green: #2d4a32;
+            --white: #ffffff;
+            --gray-100: #f5f5f5;
+            --gray-200: #e5e5e5;
+            --gray-300: #d4d4d4;
+            --gray-600: #525252;
+            --gray-800: #262626;
+            --red: #c41e3a;
+            --blue: #003f7f;
+            --green: #2d5a3d;
+            --gold: #b8860b;
+            --purple: #4b0082;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: var(--white);
+            line-height: 1.4;
+            font-size: 10pt;
+        }
+        
+        .page {
+            width: 8.5in;
+            height: 11in;
+            margin: 0 auto;
+            background: var(--white);
+            color: var(--primary);
+            position: relative;
+            overflow: hidden;
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+        
+        @media print {
+            body { background: white; }
+            .page { 
+                margin: 0; 
+                box-shadow: none; 
+                height: 11in;
+            }
+        }
+        
+        /* HEADER SYSTEM */
+        .page-header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.4in 0.5in;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--accent);
+        }
+        
+        .team-brand {
+            font-family: 'Oswald', sans-serif;
+            font-size: 28pt;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+        
+        .page-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 14pt;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gray-300);
+        }
+        
+        .page-number {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 11pt;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        /* CONTENT AREAS */
+        .content {
+            padding: 0.4in 0.5in;
+        }
+        
+        /* COVER PAGE */
+        .cover {
+            background: var(--primary);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: none;
+        }
+        
+        .cover-accent {
+            width: 100%;
+            height: 8px;
+            background: var(--accent);
+            position: absolute;
+            bottom: 0;
+        }
+        
+        .cover-logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 72pt;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: var(--white);
+            margin-bottom: 0.2in;
+            border-bottom: 6px solid var(--accent);
+            padding-bottom: 0.2in;
+        }
+        
+        .cover-subtitle {
+            font-family: 'Oswald', sans-serif;
+            font-size: 24pt;
+            font-weight: 400;
+            letter-spacing: 0.3em;
+            color: var(--accent);
+            margin-bottom: 0.5in;
+        }
+        
+        .cover-classification {
+            font-family: 'Inter', sans-serif;
+            font-size: 10pt;
+            letter-spacing: 0.2em;
+            color: var(--gray-300);
+            border: 1px solid var(--gray-600);
+            padding: 10px 30px;
+            margin-top: 1in;
+            text-transform: uppercase;
+        }
+        
+        .cover-season {
+            position: absolute;
+            bottom: 0.8in;
+            font-family: 'Oswald', sans-serif;
+            font-size: 14pt;
+            color: var(--gray-300);
+            letter-spacing: 0.2em;
+        }
+        
+        /* TABLES */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.2in;
+            font-size: 9.5pt;
+        }
+        
+        .data-table th {
+            background: var(--primary);
+            color: var(--white);
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 10px 12px;
+            text-align: left;
+            font-size: 9pt;
+            border-bottom: 3px solid var(--accent);
+        }
+        
+        .data-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--gray-200);
+            vertical-align: middle;
+        }
+        
+        .data-table tr:nth-child(even) {
+            background: var(--gray-100);
+        }
+        
+        .data-table tr:hover {
+            background: #fff8e1;
+        }
+        
+        /* COMPONENTS */
+        .section-header {
+            font-family: 'Oswald', sans-serif;
+            font-size: 16pt;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 5px;
+            margin: 0.3in 0 0.2in 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-header::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 20px;
+            background: var(--accent);
+        }
+        
+        .callout-box {
+            background: var(--gray-100);
+            border-left: 4px solid var(--accent);
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Oswald', sans-serif;
+            font-size: 14pt;
+            letter-spacing: 0.05em;
+        }
+        
+        .cadence-box {
+            background: var(--primary);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+            font-family: 'Oswald', sans-serif;
+            font-size: 24pt;
+            letter-spacing: 0.3em;
+            font-weight: 700;
+            border: 2px solid var(--accent);
+        }
+        
+        .format-string {
+            font-family: 'Oswald', sans-serif;
+            font-size: 20pt;
+            text-align: center;
+            margin: 20px 0;
+            letter-spacing: 0.1em;
+            color: var(--primary);
+        }
+        
+        .format-string .highlight {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        
+        .example-call {
+            background: #f0f7ff;
+            border: 2px solid var(--blue);
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+            font-family: 'Oswald', sans-serif;
+            font-size: 13pt;
+        }
+        
+        .example-call .label {
+            font-size: 9pt;
+            text-transform: uppercase;
+            color: var(--gray-600);
+            letter-spacing: 0.1em;
+            margin-bottom: 5px;
+        }
+        
+        /* FORMATION CARDS */
+        .formation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .formation-card {
+            border: 1px solid var(--gray-300);
+            padding: 12px;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .formation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+        
+        .formation-card.red::before { background: var(--red); }
+        .formation-card.blue::before { background: var(--blue); }
+        .formation-card.green::before { background: var(--green); }
+        .formation-card.gold::before { background: var(--gold); }
+        .formation-card.purple::before { background: var(--purple); }
+        .formation-card.black::before { background: #000; }
+        .formation-card.white::before { background: var(--gray-600); }
+        .formation-card.brown::before { background: #8b4513; }
+        .formation-card.gray::before { background: #708090; }
+        .formation-card.silver::before { background: #c0c0c0; }
+        
+        .formation-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 14pt;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 5px;
+        }
+        
+        .formation-signal {
+            font-size: 9pt;
+            color: var(--gray-600);
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .color-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+        
+        /* TAG SYSTEM */
+        .tag-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 9.5pt;
+        }
+        
+        .tag-table td {
+            padding: 10px;
+            border-bottom: 1px solid var(--gray-200);
+            vertical-align: top;
+        }
+        
+        .tag-id {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 12pt;
+            width: 80px;
+            color: var(--primary);
+        }
+        
+        .tag-signal {
+            font-weight: 600;
+            color: var(--accent);
+        }
+        
+        /* MOTION DIAGRAM */
+        .motion-speeds {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .speed-card {
+            text-align: center;
+            padding: 15px;
+            border: 2px solid var(--gray-200);
+            border-radius: 4px;
+        }
+        
+        .speed-card.slow { 
+            border-color: #22c55e;
+            background: #f0fdf4;
+        }
+        .speed-card.medium { 
+            border-color: #f59e0b;
+            background: #fffbeb;
+        }
+        .speed-card.fast { 
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+        
+        .speed-label {
+            font-family: 'Oswald', sans-serif;
+            font-size: 11pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        
+        .slow .speed-label { color: #15803d; }
+        .medium .speed-label { color: #b45309; }
+        .fast .speed-label { color: #b91c1c; }
+        
+        .motion-list {
+            font-size: 9pt;
+            line-height: 1.6;
+        }
+        
+        /* PLAY CARDS */
+        .play-library {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .play-card {
+            border: 1px solid var(--gray-200);
+            padding: 10px;
+            border-radius: 4px;
+            background: white;
+            position: relative;
+            padding-left: 15px;
+        }
+        
+        .play-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--primary);
+        }
+        
+        .play-number {
+            position: absolute;
+            top: 5px;
+            right: 8px;
+            font-size: 8pt;
+            color: var(--gray-300);
+            font-weight: 700;
+        }
+        
+        .play-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 12pt;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+        
+        .play-call {
+            font-size: 9pt;
+            color: var(--gray-600);
+            font-weight: 600;
+        }
+        
+        .play-meta {
+            display: flex;
+            gap: 15px;
+            margin-top: 6px;
+            font-size: 8pt;
+            color: var(--gray-600);
+        }
+        
+        .meta-item {
+            background: var(--gray-100);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        
+        .dir-r { color: var(--red); }
+        .dir-l { color: var(--blue); }
+        .dir-m { color: var(--primary); }
+        
+        .signal-desc {
+            font-style: italic;
+            color: var(--gray-600);
+            font-size: 8pt;
+            margin-top: 4px;
+            border-top: 1px solid var(--gray-200);
+            padding-top: 4px;
+        }
+        
+        /* FOOTER */
+        .page-footer {
+            position: absolute;
+            bottom: 0.3in;
+            left: 0.5in;
+            right: 0.5in;
+            border-top: 1px solid var(--gray-200);
+            padding-top: 10px;
+            font-size: 8pt;
+            color: var(--gray-600);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .confidential {
+            color: var(--red);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        /* TWO COLUMN LAYOUT */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .key-point {
+            background: var(--gray-100);
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        
+        .key-point-title {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 11pt;
+            margin-bottom: 8px;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+<!-- PAGE 1: COVER -->
+<div class="page cover">
+    <div class="cover-logo">SLING-T</div>
+    <div class="cover-subtitle">Offensive System</div>
+    <div class="cover-season">2026 Playbook</div>
+    <div class="cover-classification">Confidential - Personnel Only</div>
+    <div class="cover-accent"></div>
+</div>
+
+<!-- PAGE 2: TERMINOLOGY & CADENCE -->
+<div class="page">
+    <div class="page-header">
+        <div class="team-brand">SLING-T</div>
+        <div class="page-title">System Overview</div>
+        <div class="page-number">01</div>
+    </div>
+    
+    <div class="content">
+        <div class="section-header">Cadence & Operation</div>
+        
+        <div class="cadence-box">
+            GO! — SET — HIT!
+        </div>
+        
+        <div class="key-point">
+            <div class="key-point-title">Snap Count</div>
+            <p><strong>Hit:</strong> Ball snapped on third sound (count "1")<br>
+            <strong>Go:</strong> Ball snapped on first sound (quick count)</p>
+        </div>
+        
+        <div class="section-header">Play Call Structure</div>
+        
+        <div class="format-string">
+            <span class="highlight">[FORMATION]</span> — <span class="highlight">[TAG]</span> — <span class="highlight">[MOTION]</span> — <span class="highlight">[PLAY]</span>
+        </div>
+        
+        <div class="example-call">
+            <div class="label">Example Call</div>
+            RED — C — LAZY — PANTHER
+            <div style="font-size: 9pt; margin-top: 5px; color: #666; font-family: Inter;">
+                Red Formation / C Tag / Lazy Motion / Panther Play
+            </div>
+        </div>
+        
+        <div class="example-call" style="background: #fff8e1; border-color: var(--gold);">
+            <div class="label">Check With Me</div>
+            FORMATION — TAG — <strong>FREEZE</strong> <span style="font-size: 9pt; color: #666;">(Check sideline, no play called)</span>
+        </div>
+        
+        <div class="section-header">Naming Conventions</div>
+        <div class="two-col">
+            <div>
+                <strong style="font-family: Oswald; font-size: 12pt;">Primary Groups</strong>
+                <table class="tag-table" style="margin-top: 10px;">
+                    <tr>
+                        <td class="tag-id">ANIMALS</td>
+                        <td>Play Names (Panther, Tiger, Falcon)</td>
+                    </tr>
+                    <tr>
+                        <td class="tag-id">COLORS</td>
+                        <td>Formations (Red, Blue, Green)</td>
+                    </tr>
+                    <tr>
+                        <td class="tag-id">LETTERS</td>
+                        <td>Formation Tags (A, C, Nasty)</td>
+                    </tr>
+                </table>
+            </div>
+            <div>
+                <strong style="font-family: Oswald; font-size: 12pt;">Directional Keys</strong>
+                <table class="tag-table" style="margin-top: 10px;">
+                    <tr>
+                        <td class="tag-id" style="color: var(--red);">R</td>
+                        <td>Right</td>
+                    </tr>
+                    <tr>
+                        <td class="tag-id" style="color: var(--blue);">L</td>
+                        <td>Left</td>
+                    </tr>
+                    <tr>
+                        <td class="tag-id">M</td>
+                        <td>Middle</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="page-footer">
+        <span class="confidential">Confidential</span>
+        <span>SLING-T Offensive System</span>
+    </div>
+</div>
+
+<!-- PAGE 3: FORMATIONS -->
+<div class="page">
+    <div class="page-header">
+        <div class="team-brand">SLING-T</div>
+        <div class="page-title">Formations</div>
+        <div class="page-number">02</div>
+    </div>
+    
+    <div class="content">
+        <div class="section-header">Formation Colors</div>
+        
+        <div class="formation-grid">
+            <div class="formation-card red">
+                <div class="formation-name">
+                    <span class="color-indicator" style="background: #c41e3a;"></span>RED
+                </div>
+                <div class="formation-signal">Fist Over Beating Heart</div>
+                <div style="font-size: 8pt; color: #666; margin-top: 4px;">Cue: Red Blood</div>
+            </div>
+            
+            <div class="formation-card white">
+                <div class="formation-name">
+                    <span class="color-indicator" style="background: #fff; border: 1px solid #ccc;"></span>WHITE
+                </div>
+                <div class="formation-signal">Wave Flag</div>
+                <div style="font-size: 8pt; color: #666; margin-top: 4px;">Cue: Surrender Flag</div>
+            </div>
+            
+            <div class="formation-card blue">
+                <div class="formation-name">
+                    <span class="color-indicator" style="background: #003f7f;"></span>BLUE
+                </div>
+                <div class="formation-signal">Hang 10</div>
+                <div style="font-size: 8pt; color: #666; margin-top: 4px;">Cue: Blue Ocean</div>
+            </div>
+            
+            <div class="formation-card purple">
+                <div class="formation-name">
+                    <span class="color-indicator" style="background: #4b0082;"></span>PURPLE
+                </div>
+                <div class="formation-signal">Axe 'Em Jacks</div>
+                <div style="font-size: 8pt; color: #666; margin-top: 4px;">Cue: SFA is Purple</div>
+            </div>
+            
+            <div class="formation-card green">
+                <div class="formation-name">
+                    <span class="color-indicator" style="background: #2d5a3d;"></span>GREEN
+                </div>
+                <div class="formation-signal">Salute</div>
+                <div style="font-size: 8pt; color: #666; margin-top: 4px;">Cue: Army Green</div>
+            </div>
+            
+            <div class="formation-card gold">
+                <div class="formation-name">
+                    <span class="color-indicator" style="background: #b8860b;"></span>GOLD
+                </div>
+                <div class="formation-signal">Point at Smile</div>
+                <div style="font-size: 8pt; color: #666; margin-top: 4px;">Cue: Gold Teeth</div>
+            </div>
+            
+            <div class="formation-card brown">
+                <div class="formation-name">
+                    <span class="color-indicator" style="background: #8b4513;"></span>BROWN
+                </div>
+                <div class="formation-signal">Shovel</div>
+                <div style="font-size: 8pt; color: #666; margin-top: 4px;">Cue: Dig in Dirt</div>
+            </div>
+            
+            <div class="formation-card black">
+                <div class="formation-name">
+                    <span class="color-indicator" style="background: #000;"></span>BLACK
+                </div>
+                <div class="formation-signal">Monocular</div>
+                <div style="font-size: 8pt; color: #666; margin-top: 4px;">Cue: Black Eye</div>
+            </div>
+            
+            <div class="formation-card gray">
+                <div class="formation-name">
+                    <span class="color-indicator" style="background: #708090;"></span>GRAY
+                </div>
+                <div class="formation-signal">Stroke Chin</div>
+                <div style="font-size: 8pt; color: #666; margin-top: 4px;">Cue: Grey Beard</div>
+            </div>
+            
+            <div class="formation-card silver">
+                <div class="formation-name">
+                    <span class="color-indicator" style="background: #c0c0c0;"></span>SILVER
+                </div>
+                <div class="formation-signal">Flip Coin</div>
+                <div style="font-size: 8pt; color: #666; margin-top: 4px;">Cue: Silver Coin</div>
+            </div>
+        </div>
+        
+        <div class="section-header">Formation Tags</div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width: 80px;">Tag</th>
+                    <th>Hand Signal</th>
+                    <th>Memo Device</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-family: Oswald; font-weight: 700; font-size: 12pt;">A</td>
+                    <td>Hands Triangle</td>
+                    <td>Shape of Letter A</td>
+                </tr>
+                <tr>
+                    <td style="font-family: Oswald; font-weight: 700; font-size: 12pt;">C</td>
+                    <td>Right Hand C</td>
+                    <td>Shape of Letter C</td>
+                </tr>
+                <tr>
+                    <td style="font-family: Oswald; font-weight: 700; font-size: 12pt;">R</td>
+                    <td>Jazz Hand (Right)</td>
+                    <td>Shake Right Hand</td>
+                </tr>
+                <tr>
+                    <td style="font-family: Oswald; font-weight: 700; font-size: 12pt;">L</td>
+                    <td>Jazz Hands (Both)</td>
+                    <td>Shake Both Hands</td>
+                </tr>
+                <tr>
+                    <td style="font-family: Oswald; font-weight: 700; font-size: 12pt;">A-UP</td>
+                    <td>One Finger Up</td>
+                    <td>Sky is Up</td>
+                </tr>
+                <tr>
+                    <td style="font-family: Oswald; font-weight: 700; font-size: 12pt;">C-UP</td>
+                    <td>Two Fingers Up</td>
+                    <td>Point to Sky</td>
+                </tr>
+                <tr>
+                    <td style="font-family: Oswald; font-weight: 700; font-size: 12pt;">NASTY-A</td>
+                    <td>Thumb to Stands</td>
+                    <td>Mom in Stands</td>
+                </tr>
+                <tr>
+                    <td style="font-family: Oswald; font-weight: 700; font-size: 12pt;">NASTY-C</td>
+                    <td>Both Thumbs to Stands</td>
+                    <td>Mom in Stands</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="page-footer">
+        <span class="confidential">Confidential</span>
+        <span>SLING-T Offensive System</span>
+    </div>
+</div>
+
+<!-- PAGE 4: MOTIONS -->
+<div class="page">
+    <div class="page-header">
+        <div class="team-brand">SLING-T</div>
+        <div class="page-title">Pre-Snap Motions</div>
+        <div class="page-number">03</div>
+    </div>
+    
+    <div class="content">
+        <div class="section-header">Motion Speeds</div>
+        
+        <div class="motion-speeds">
+            <div class="speed-card slow">
+                <div class="speed-label">Slow Tempo</div>
+                <div class="motion-list">
+                    <strong>REST</strong> - Rest head on RT hand<br>
+                    <em style="font-size: 8pt;">Just woke up, walking slow</em><br><br>
+                    <strong>LAZY</strong> - Rest head on both hands<br>
+                    <em style="font-size: 8pt;">Slow motion movement</em>
+                </div>
+            </div>
+            
+            <div class="speed-card medium">
+                <div class="speed-label">Medium Tempo</div>
+                <div class="motion-list">
+                    <strong>RIP</strong> - Jazz Hand (R)<br>
+                    <em style="font-size: 8pt;">Dance speed, skip</em><br><br>
+                    <strong>LIZ</strong> - Jazz Hands (Both)<br>
+                    <em style="font-size: 8pt;">Dance speed, skip</em>
+                </div>
+            </div>
+            
+            <div class="speed-card fast">
+                <div class="speed-label">Fast Tempo</div>
+                <div class="motion-list">
+                    <strong>RAZOR</strong> - Cut Throat<br>
+                    <em style="font-size: 8pt;">Sprint motion</em><br><br>
+                    <strong>LASER</strong> - Cut Throat Both Hands<br>
+                    <em style="font-size: 8pt;">Sprint motion</em>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-header">Motion Reference</div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Motion</th>
+                    <th>Signal</th>
+                    <th>Speed</th>
+                    <th>Key</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight: 700;">REST</td>
+                    <td>Rest head on Right hand</td>
+                    <td style="color: #15803d; font-weight: 700;">SLOW</td>
+                    <td>Walking slow</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 700;">LAZY</td>
+                    <td>Rest head on Both hands</td>
+                    <td style="color: #15803d; font-weight: 700;">SLOW</td>
+                    <td>Walking slow</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 700;">RIP</td>
+                    <td>Jazz Hand (Right)</td>
+                    <td style="color: #b45309; font-weight: 700;">MEDIUM</td>
+                    <td>Dance/Skip</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 700;">LIZ</td>
+                    <td>Jazz Hands (Both)</td>
+                    <td style="color: #b45309; font-weight: 700;">MEDIUM</td>
+                    <td>Dance/Skip</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 700;">RAZOR</td>
+                    <td>Cut Throat (Single)</td>
+                    <td style="color: #b91c1c; font-weight: 700;">FAST</td>
+                    <td>Sprint</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 700;">LASER</td>
+                    <td>Cut Throat (Both)</td>
+                    <td style="color: #b91c1c; font-weight: 700;">FAST</td>
+                    <td>Sprint</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="callout-box" style="margin-top: 20px;">
+            <strong>COACHING POINT:</strong> Motion tempo changes defensive keys. Use different speeds to manipulate linebacker flow and safety rotation. Fast motion forces immediate attention; slow motion allows play-action development.
+        </div>
+    </div>
+    
+    <div class="page-footer">
+        <span class="confidential">Confidential</span>
+        <span>SLING-T Offensive System</span>
+    </div>
+</div>
+
+<!-- PAGE 5: PLAY LIBRARY -->
+<div class="page">
+    <div class="page-header">
+        <div class="team-brand">SLING-T</div>
+        <div class="page-title">Play Library</div>
+        <div class="page-number">04</div>
+    </div>
+    
+    <div class="content">
+        <div class="section-header">Run Game</div>
+        
+        <table class="data-table" style="font-size: 9pt;">
+            <thead>
+                <tr>
+                    <th style="width: 30px;">#</th>
+                    <th style="width: 100px;">Play Name</th>
+                    <th style="width: 90px;">Call Sign</th>
+                    <th style="width: 40px;">Dir</th>
+                    <th style="width: 50px;">Snap</th>
+                    <th>Hand Signal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td style="font-family: Oswald; font-weight: 600;">Super Power</td>
+                    <td>PANTHER</td>
+                    <td style="color: var(--red); font-weight: 700;">R</td>
+                    <td>Hit</td>
+                    <td>Wakanda Forever</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td style="font-family: Oswald; font-weight: 600;">Power</td>
+                    <td>PUMA</td>
+                    <td style="color: var(--red); font-weight: 700;">R</td>
+                    <td>Hit</td>
+                    <td>Slap Shoe</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td style="font-family: Oswald; font-weight: 600;">Down Power</td>
+                    <td>PIRANHA</td>
+                    <td style="color: var(--red); font-weight: 700;">R</td>
+                    <td>Hit</td>
+                    <td>Biting Hand Fish</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td style="font-family: Oswald; font-weight: 600;">Counter</td>
+                    <td>CHEETAH</td>
+                    <td style="color: var(--blue); font-weight: 700;">L</td>
+                    <td>Hit</td>
+                    <td>10 Fingers</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td style="font-family: Oswald; font-weight: 600;">XX Counter</td>
+                    <td>COBRA</td>
+                    <td style="color: var(--blue); font-weight: 700;">L</td>
+                    <td>Hit</td>
+                    <td>Double Cobras</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td style="font-family: Oswald; font-weight: 600;">Buck</td>
+                    <td>BADGER</td>
+                    <td style="color: var(--red); font-weight: 700;">R</td>
+                    <td>Go</td>
+                    <td>Single W / Double W</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td style="font-family: Oswald; font-weight: 600;">Trap</td>
+                    <td>TIGER</td>
+                    <td style="color: var(--blue); font-weight: 700;">L</td>
+                    <td>Go</td>
+                    <td>Tiger Claws</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td style="font-family: Oswald; font-weight: 600;">Wedge</td>
+                    <td>WARTHOG</td>
+                    <td style="font-weight: 700;">M</td>
+                    <td>Go</td>
+                    <td>Pointing Finger</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="section-header">Pass Game</div>
+        
+        <table class="data-table" style="font-size: 9pt;">
+            <thead>
+                <tr>
+                    <th style="width: 30px;">#</th>
+                    <th style="width: 100px;">Play Name</th>
+                    <th style="width: 90px;">Call Sign</th>
+                    <th style="width: 40px;">Dir</th>
+                    <th style="width: 50px;">Snap</th>
+                    <th>Hand Signal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>9</td>
+                    <td style="font-family: Oswald; font-weight: 600;">Flood</td>
+                    <td>FALCON</td>
+                    <td style="color: var(--red); font-weight: 700;">R</td>
+                    <td>Hit</td>
+                    <td>Fan Out Behind RT Side</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td style="font-family: Oswald; font-weight: 600;">Boot</td>
+                    <td>BOBCAT</td>
+                    <td style="color: var(--blue); font-weight: 700;">L</td>
+                    <td>Hit</td>
+                    <td>Cat Ears</td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td style="font-family: Oswald; font-weight: 600;">Counter Draw</td>
+                    <td>CATFISH</td>
+                    <td style="color: var(--blue); font-weight: 700;">L</td>
+                    <td>Hit</td>
+                    <td>Fish Hook Mouth</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="key-point" style="margin-top: 20px; background: #f0f7ff; border-left: 4px solid var(--blue);">
+            <div class="key-point-title" style="color: var(--blue);">System Notes</div>
+            <p style="font-size: 9pt;">All plays use 3-letter animal names when possible. Direction correlates with formation strength. Snap count determined by play type—Gap schemes typically "Hit," Zone/Speed schemes typically "Go."</p>
+        </div>
+    </div>
+    
+    <div class="page-footer">
+        <span class="confidential">Confidential</span>
+        <span>SLING-T Offensive System</span>
+    </div>
+</div>
+
+<!-- PAGE 6: QUICK REFERENCE CARD -->
+<div class="page">
+    <div class="page-header">
+        <div class="team-brand">SLING-T</div>
+        <div class="page-title">Quick Reference</div>
+        <div class="page-number">05</div>
+    </div>
+    
+    <div class="content">
+        <div class="two-col">
+            <div>
+                <div class="section-header">Formations</div>
+                <table class="data-table" style="font-size: 9pt;">
+                    <tr><td style="font-weight: 700; color: #c41e3a;">RED</td><td>Base</td></tr>
+                    <tr><td style="font-weight: 700; color: #003f7f;">BLUE</td><td>Slot</td></tr>
+                    <tr><td style="font-weight: 700; color: #2d5a3d;">GREEN</td><td>Heavy</td></tr>
+                    <tr><td style="font-weight: 700; color: #b8860b;">GOLD</td><td>Empty</td></tr>
+                    <tr><td style="font-weight: 700; color: #4b0082;">PURPLE</td><td>Trey</td></tr>
+                    <tr><td style="font-weight: 700; color: #8b4513;">BROWN</td><td>Goal Line</td></tr>
+                    <tr><td style="font-weight: 700;">BLACK</td><td>Special</td></tr>
+                    <tr><td style="font-weight: 700; color: #666;">WHITE</td><td>Spread</td></tr>
+                    <tr><td style="font-weight: 700; color: #708090;">GRAY</td><td>3WR</td></tr>
+                    <tr><td style="font-weight: 700; color: #999;">SILVER</td><td>4WR</td></tr>
+                </table>
+                
+                <div class="section-header" style="margin-top: 20px;">Tags</div>
+                <div style="font-size: 9pt; line-height: 2;">
+                    <strong>A</strong> - Hands Triangle<br>
+                    <strong>C</strong> - Right Hand C<br>
+                    <strong>R</strong> - Jazz Hand R<br>
+                    <strong>L</strong> - Jazz Hands (Both)<br>
+                    <strong>A-UP</strong> - One Finger Up<br>
+                    <strong>C-UP</strong> - Two Fingers Up<br>
+                    <strong>NASTY-A</strong> - Thumb to Stands<br>
+                    <strong>NASTY-C</strong> - Both Thumbs to Stands
+                </div>
+            </div>
+            
+            <div>
+                <div class="section-header">Cadence Check</div>
+                <div class="cadence-box" style="font-size: 18pt; padding: 15px; margin: 10px 0;">
+                    GO! — SET — HIT!
+                </div>
+                
+                <div class="section-header">Motion Speeds</div>
+                <table class="data-table" style="font-size: 9pt;">
+                    <thead>
+                        <tr>
+                            <th>Speed</th>
+                            <th>Motions</th>
+                            <th>Signal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="color: #15803d; font-weight: 700;">SLOW</td>
+                            <td>Rest, Lazy</td>
+                            <td>Head on hand(s)</td>
+                        </tr>
+                        <tr>
+                            <td style="color: #b45309; font-weight: 700;">MED</td>
+                            <td>Rip, Liz</td>
+                            <td>Jazz Hands</td>
+                        </tr>
+                        <tr>
+                            <td style="color: #b91c1c; font-weight: 700;">FAST</td>
+                            <td>Razor, Laser</td>
+                            <td>Cut Throat</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div style="background: var(--primary); color: white; padding: 15px; border-radius: 4px; margin-top: 20px;">
+                    <div style="font-family: Oswald; font-size: 12pt; margin-bottom: 10px; color: var(--accent);">COACHING REMINDER</div>
+                    <div style="font-size: 9pt; line-height: 1.5;">
+                        • "Hit" = Ball on 3rd sound<br>
+                        • "Go" = Ball on 1st sound<br>
+                        • Check with me = "FREEZE"<br>
+                        • Direction: R=Right, L=Left, M=Middle
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-header">Complete Play Index</div>
+        <div style="font-size: 8pt; column-count: 3; column-gap: 20px; line-height: 2;">
+            1. Super Power (Panther)<br>
+            2. Power (Puma)<br>
+            3. Down Power (Piranha)<br>
+            4. Counter (Cheetah)<br>
+            5. XX Counter (Cobra)<br>
+            6. Buck (Badger)<br>
+            7. Trap (Tiger)<br>
+            8. Wedge (Warthog)<br>
+            9. Flood (Falcon)<br>
+            10. Boot (Bobcat)<br>
+            11. Counter Draw (Catfish)
+        </div>
+    </div>
+    
+    <div class="page-footer">
+        <span class="confidential">Confidential</span>
+        <span>SLING-T Offensive System</span>
+    </div>
+</div>
+
+</body>
+</html>
